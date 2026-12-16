@@ -40,3 +40,42 @@ F02 and F03 are verified schema compatibility differences,
 not confirmed documentation defects.
 
 No upstream issues or pull requests were submitted.
+
+## Reproduction Commands
+
+### F01
+
+    cue vet -c -d '#GuidanceCatalog' github.com/gemaraproj/gemara@v1 your-guidance.yaml
+
+Observed: invalid version argument.
+
+    cue vet -c -d '#GuidanceCatalog' github.com/gemaraproj/gemara@v1.6.0 your-guidance.yaml
+
+Observed: successful validation.
+
+Related issue:
+https://github.com/gemaraproj/website/issues/93
+
+The related issue describes a guide already using v1.6.0.
+This is therefore retained as a historical onboarding finding.
+
+### F02 and F03
+
+    cue vet -c -d '#Policy' github.com/gemaraproj/gemara@v1.6.0 your-policy.yaml
+
+Observed exit code: 0.
+
+    POLICY="$(pwd)/your-policy.yaml"
+    (cd ../gemara && cue vet -c -d '#Policy' . "$POLICY")
+
+Observed exit code at development commit 879a71c: 1.
+
+Representative errors:
+
+    contacts.accountable.0: conflicting values ... and string
+    contacts.responsible.0: conflicting values ... and string
+    stakeholders.parties.0.id: incomplete value string
+    imports.catalogs.0."assessment-requirement-modifications": field not allowed
+
+These are version compatibility observations, not confirmed
+defects in the pinned release documentation.

@@ -1,0 +1,41 @@
+name: Validate Gemara Artifacts
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+
+      - name: Install CUE
+        run: go install cuelang.org/go/cmd/cue@v0.18.0
+
+      - name: Checkout Gemara schemas
+        run: |
+          git clone https://github.com/gemaraproj/gemara.git "$RUNNER_TEMP/gemara"
+          git -C "$RUNNER_TEMP/gemara" checkout --detach 879a71c11046acd87db13dc9e98db5a1d29d06fd
+
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate historical artifacts
+        run: ./validate.sh "$RUNNER_TEMP/gemara"
+
+      - name: Validate generated report
+        run: |
+          python smriti-assessment/generate_log.py tests/fixtures/snapshot.json "$RUNNER_TEMP/generated.json"
+          cd "$RUNNER_TEMP/gemara"
+          cue vet -c -d '#EvaluationLog' . "$RUNNER_TEMP/generated.json"

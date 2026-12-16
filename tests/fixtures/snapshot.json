@@ -1,0 +1,26 @@
+{
+  "repository": {
+    "coordinate": "/repos/AnujDubeyy/Smriti",
+    "status": 200,
+    "payload": {
+      "private": false,
+      "has_issues": true,
+      "default_branch": "main"
+    },
+    "collected-at": "2026-01-01T00:00:00Z"
+  },
+  "branch": {
+    "coordinate": "/repos/AnujDubeyy/Smriti/branches/main",
+    "status": 200,
+    "payload": {
+      "protected": false
+    },
+    "collected-at": "2026-01-01T00:00:00Z"
+  },
+  "license": {
+    "coordinate": "/repos/AnujDubeyy/Smriti/license",
+    "status": 404,
+    "payload": {},
+    "collected-at": "2026-01-01T00:00:00Z"
+  }
+}
