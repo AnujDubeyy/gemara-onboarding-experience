@@ -1,0 +1,48 @@
+metadata:
+  id: SMRITI-ENFORCEMENT
+  type: EnforcementLog
+  gemara-version: "1.6.0"
+  version: "1.0.0"
+  description: Manual branch protection remediation
+  author:
+    id: AnujDubeyy
+    name: Anuj Dubey
+    type: Human
+  mapping-references:
+    - id: SMRITI-POLICY
+      title: Smriti Repository Governance Policy
+      version: "1.0.0"
+    - id: SMRITI-CONTROLS
+      title: Smriti Repository Controls
+      version: "1.0.0"
+    - id: SMRITI-EVAL
+      title: Smriti Evaluation Log
+      version: "1.0.0"
+
+target:
+  id: smriti
+  name: Smriti
+  type: Software
+
+disposition: Enforced
+
+actions:
+  - disposition: Enforced
+    method:
+      reference-id: SMRITI-POLICY
+      entry-id: EM-BRANCH
+    message: "Basic branch protection enabled and verified. Action window estimated from evidence timestamps."
+    start: "2026-12-16T14:40:00Z"
+    end: "2026-12-16T15:01:56Z"
+    steps:
+      - Configure GitHub branch protection
+      - Verify through GitHub REST API
+    justification:
+      assessments:
+        - result: Failed
+          requirement:
+            reference-id: SMRITI-CONTROLS
+            entry-id: BRANCH.01
+          log:
+            reference-id: SMRITI-EVAL
+            entry-id: BRANCH

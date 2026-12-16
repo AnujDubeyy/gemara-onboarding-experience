@@ -1,0 +1,60 @@
+title: Smriti Repository Governance Policy
+
+metadata:
+  id: SMRITI-POLICY
+  type: Policy
+  gemara-version: "1.6.0"
+  version: "1.0.0"
+  description: Repository governance and security policy.
+  author:
+    id: AnujDubeyy
+    name: Anuj Dubey
+    type: Human
+  mapping-references:
+    - id: SMRITI-CONTROLS
+      title: Smriti Repository Controls
+      version: "1.0.0"
+
+contacts:
+  responsible:
+    - repository-owner
+  accountable:
+    - repository-owner
+
+stakeholders:
+  parties:
+    - id: anuj
+      name: Anuj Dubey
+      type: Human
+  roles:
+    - id: repository-owner
+      title: Repository Owner
+  assignments:
+    - role-id: repository-owner
+      party-ids: [anuj]
+scope:
+  in:
+    technologies:
+      - GitHub Repository
+
+imports:
+  catalogs:
+    - reference-id: SMRITI-CONTROLS
+      applicability: [repository]
+
+adherence:
+  evaluation-methods:
+    - id: EV-AUTO-01
+      type: Behavioral
+      mode: Automated
+      required: true
+      description: Evaluate repository configuration using Python and GitHub API evidence.
+
+  enforcement-methods:
+    - id: EM-BRANCH
+      type: Remediation
+      mode: Manual
+      required: true
+      description: Enable basic branch protection when missing.
+
+  non-compliance: Record failed assessments and track corrective actions.

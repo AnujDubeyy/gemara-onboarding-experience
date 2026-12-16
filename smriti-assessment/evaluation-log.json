@@ -1,0 +1,205 @@
+{
+  "metadata": {
+    "id": "SMRITI-EVAL",
+    "type": "EvaluationLog",
+    "gemara-version": "1.6.0",
+    "version": "1.0.0",
+    "description": "Smriti repository assessment",
+    "author": {
+      "id": "local-evaluator",
+      "name": "Python Evaluator",
+      "type": "Software"
+    },
+    "mapping-references": [
+      {
+        "id": "SMRITI-CONTROLS",
+        "title": "Smriti Repository Controls",
+        "version": "1.0.0"
+      },
+      {
+        "id": "github-api",
+        "title": "GitHub REST API",
+        "version": "2022-11-28",
+        "url": "https://api.github.com"
+      }
+    ]
+  },
+  "target": {
+    "id": "smriti",
+    "name": "Smriti",
+    "type": "Software"
+  },
+  "result": "Failed",
+  "evaluations": [
+    {
+      "name": "Public repository",
+      "control": {
+        "reference-id": "SMRITI-CONTROLS",
+        "entry-id": "PUBLIC"
+      },
+      "result": "Passed",
+      "message": "Public repository: Passed",
+      "assessment-logs": [
+        {
+          "requirement": {
+            "entry-id": "PUBLIC.01"
+          },
+          "description": "Public repository",
+          "result": "Passed",
+          "message": "Public repository: Passed",
+          "applicability": [
+            "repository"
+          ],
+          "steps": [
+            "Inspect saved GitHub API response"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-16T14:47:35.621170+00:00",
+          "evidence": [
+            {
+              "id": "EV-PUBLIC",
+              "type": "api-response",
+              "collected-at": "2026-12-16T14:10:59.740815+00:00",
+              "payload": {
+                "private": false
+              },
+              "description": "Collection time estimated from local file modification time.",
+              "source": {
+                "reference-id": "github-api",
+                "coordinate": "/repos/AnujDubeyy/Smriti"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Issue tracking",
+      "control": {
+        "reference-id": "SMRITI-CONTROLS",
+        "entry-id": "ISSUES"
+      },
+      "result": "Passed",
+      "message": "Issue tracking: Passed",
+      "assessment-logs": [
+        {
+          "requirement": {
+            "entry-id": "ISSUES.01"
+          },
+          "description": "Issue tracking",
+          "result": "Passed",
+          "message": "Issue tracking: Passed",
+          "applicability": [
+            "repository"
+          ],
+          "steps": [
+            "Inspect saved GitHub API response"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-16T14:47:35.621170+00:00",
+          "evidence": [
+            {
+              "id": "EV-ISSUES",
+              "type": "api-response",
+              "collected-at": "2026-12-16T14:10:59.740815+00:00",
+              "payload": {
+                "has_issues": true
+              },
+              "description": "Collection time estimated from local file modification time.",
+              "source": {
+                "reference-id": "github-api",
+                "coordinate": "/repos/AnujDubeyy/Smriti"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "License detection",
+      "control": {
+        "reference-id": "SMRITI-CONTROLS",
+        "entry-id": "LICENSE"
+      },
+      "result": "Failed",
+      "message": "License detection: Failed",
+      "assessment-logs": [
+        {
+          "requirement": {
+            "entry-id": "LICENSE.01"
+          },
+          "description": "License detection",
+          "result": "Failed",
+          "message": "License detection: Failed",
+          "applicability": [
+            "repository"
+          ],
+          "steps": [
+            "Inspect saved GitHub API response"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-16T14:47:35.621170+00:00",
+          "evidence": [
+            {
+              "id": "EV-LICENSE",
+              "type": "api-response",
+              "collected-at": "2026-12-16T14:39:59.700531+00:00",
+              "payload": {
+                "message": "Not Found",
+                "documentation_url": "https://docs.github.com/rest/licenses/licenses#get-the-license-for-a-repository",
+                "status": "404"
+              },
+              "description": "Collection time estimated from local file modification time.",
+              "source": {
+                "reference-id": "github-api",
+                "coordinate": "/repos/AnujDubeyy/Smriti/license"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Branch protection",
+      "control": {
+        "reference-id": "SMRITI-CONTROLS",
+        "entry-id": "BRANCH"
+      },
+      "result": "Failed",
+      "message": "Branch protection: Failed",
+      "assessment-logs": [
+        {
+          "requirement": {
+            "entry-id": "BRANCH.01"
+          },
+          "description": "Branch protection",
+          "result": "Failed",
+          "message": "Branch protection: Failed",
+          "applicability": [
+            "repository"
+          ],
+          "steps": [
+            "Inspect saved GitHub API response"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-16T14:47:35.621170+00:00",
+          "evidence": [
+            {
+              "id": "EV-BRANCH",
+              "type": "api-response",
+              "collected-at": "2026-12-16T14:40:00.107157+00:00",
+              "payload": {
+                "protected": false
+              },
+              "description": "Collection time estimated from local file modification time.",
+              "source": {
+                "reference-id": "github-api",
+                "coordinate": "/repos/AnujDubeyy/Smriti/branches/main"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

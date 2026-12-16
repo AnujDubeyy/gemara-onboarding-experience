@@ -1,0 +1,82 @@
+title: "Information Security Policy for Cloud and Web Applications"
+metadata:
+  id: "org-policy-001"
+  type: Policy
+  gemara-version: "1.6.0"
+  description: "Policy for cloud and web application security; references a control catalog and Risk Catalog."
+  version: "1.0.0"
+  author:
+    id: security-team
+    name: "Security Team"
+    type: Human
+  mapping-references:
+    - id: "SEC.SLAM.CM"
+      title: "Container Management Tool Security Control Catalog"
+      version: "1.0.0"
+      url: "https://gemara.openssf.org/how-to/control-catalog/control-catalog.yaml"
+      description: "Control catalog for container management tool security."
+    - id: "org-risk-catalog-001"
+      title: "Organization Risk Catalog for Cloud and Container Workloads"
+      version: "1.0.0"
+      url: "https://gemara.openssf.org/how-to/risk-catalog/risk-catalog-example.yaml"
+      description: "Risk catalog for cloud and container workload policy decisions."
+
+contacts:
+  responsible:
+    - name: "Platform Engineering"
+      affiliation: "Engineering"
+      email: "platform@example.com"
+  accountable:
+    - name: "CISO"
+      affiliation: "Security"
+      email: "ciso@example.com"
+
+scope:
+  in:
+    technologies:
+      - "Cloud Computing"
+      - "Web Applications"
+    geopolitical:
+      - "United States"
+      - "European Union"
+
+imports:
+  catalogs:
+    - reference-id: "SEC.SLAM.CM"
+      assessment-requirement-modifications:
+        - id: "CTL02-AR01-strict"
+          target-id: "SEC.SLAM.CM.CTL02.AR01"
+          modification-type: Override
+          modification-rationale: "Require TLS and certificate pinning for all registry communication in this org."
+          text: "The system MUST use TLS/SSL for all registry communication and MUST pin to the expected server certificate or public key (or certificate chain) for the registry."
+        - id: "CTL02-AR02-strict"
+          target-id: "SEC.SLAM.CM.CTL02.AR02"
+          modification-type: Override
+          modification-rationale: "Require VPN or trusted path on untrusted networks for registry traffic in this org."
+          text: "On untrusted networks, the system or deployment pipeline MUST use a VPN or other trusted path for registry traffic, or MUST restrict image pulls to environments where the network is trusted."
+
+risks:
+  mitigated:
+    - id: "mitigate-r01-container-image-integrity"
+      risk:
+        reference-id: "org-risk-catalog-001"
+        entry-id: "R01"
+  accepted:
+    - id: "accept-r01-residual-exposure"
+      target-id: "mitigate-r01-container-image-integrity"
+      risk:
+        reference-id: "org-risk-catalog-001"
+        entry-id: "R01"
+      justification: "High-severity R01 exceeds the infrastructure group low appetite; this temporary residual-risk exception requires CISO approval and review before the next release."
+      scope:
+        in:
+          technologies:
+            - "Cloud Computing"
+adherence:
+  evaluation-methods:
+    - id: "EV-AUTO-01"
+      type: "Behavioral"
+      mode: "Automated"
+      required: true
+      description: "CI pipeline runs control checks."
+  non-compliance: "Non-compliance is reported to responsible contacts and tracked."

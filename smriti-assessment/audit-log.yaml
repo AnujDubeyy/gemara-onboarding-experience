@@ -1,0 +1,80 @@
+metadata:
+  id: SMRITI-AUDIT
+  type: AuditLog
+  gemara-version: "1.6.0"
+  version: "1.0.0"
+  description: Smriti repository security self-assessment
+  author:
+    id: AnujDubeyy
+    name: Anuj Dubey
+    type: Human
+  mapping-references:
+    - id: SMRITI-CONTROLS
+      title: Smriti Repository Controls
+      version: "1.0.0"
+    - id: SMRITI-EVAL
+      title: Smriti Evaluation Log
+      version: "1.0.0"
+    - id: SMRITI-ENFORCEMENT
+      title: Smriti Enforcement Log
+      version: "1.0.0"
+    - id: github-api
+      title: GitHub REST API
+      version: "2022-11-28"
+      url: https://api.github.com
+
+target:
+  id: smriti
+  name: Smriti
+  type: Software
+
+summary: >
+  Public accessibility and issue tracking checks passed.
+  Basic branch protection was enabled after evaluation.
+  License detection remains unresolved.
+
+criteria:
+  - reference-id: SMRITI-CONTROLS
+
+results:
+  - id: AUD-01
+    title: Branch protection enabled
+    type: Strength
+    description: Basic branch protection confirmed through GitHub API.
+    criteria-reference:
+      reference-id: SMRITI-CONTROLS
+      entries:
+        - reference-id: BRANCH
+    evidence:
+      - id: EV-BRANCH-AFTER
+        type: api-response
+        collected-at: "2026-12-16T15:01:56Z"
+        description: Collection time estimated from file modification time.
+        source:
+          reference-id: github-api
+          coordinate: /repos/AnujDubeyy/Smriti/branches/main
+        payload:
+          protected: true
+
+  - id: AUD-02
+    title: License not detected
+    type: Gap
+    description: GitHub license API returned 404.
+    criteria-reference:
+      reference-id: SMRITI-CONTROLS
+      entries:
+        - reference-id: LICENSE
+    evidence:
+      - id: EV-LICENSE
+        type: api-response
+        collected-at: "2026-12-16T14:39:59Z"
+        description: Collection time estimated from file modification time.
+        source:
+          reference-id: github-api
+          coordinate: /repos/AnujDubeyy/Smriti/license
+        payload:
+          status: 404
+    recommendations:
+      - id: REC-01
+        text: Review repository licensing requirements.
+        required: false

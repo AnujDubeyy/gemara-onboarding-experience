@@ -1,0 +1,58 @@
+title: Smriti Repository Controls
+metadata:
+  id: SMRITI-CONTROLS
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: "1.0.0"
+  description: Custom repository governance controls for Smriti.
+  author:
+    id: AnujDubeyy
+    name: Anuj Dubey
+    type: Human
+  applicability-groups:
+    - id: repository
+      title: Repository
+      description: Smriti GitHub repository
+
+groups:
+  - id: SMRITI-CONTROLS.GOV
+    title: Repository Governance
+    description: Repository accessibility and security configuration.
+
+controls:
+  - id: PUBLIC
+    title: Public repository
+    objective: Ensure public accessibility.
+    group: SMRITI-CONTROLS.GOV
+    assessment-requirements:
+      - id: PUBLIC.01
+        text: The repository MUST be public.
+        applicability: [repository]
+
+  - id: ISSUES
+    title: Issue tracking
+    objective: Enable issue reporting.
+    group: SMRITI-CONTROLS.GOV
+    assessment-requirements:
+      - id: ISSUES.01
+        text: Issue tracking MUST be enabled.
+        applicability: [repository]
+
+  - id: LICENSE
+    title: License detection
+    objective: Establish clear licensing terms.
+    group: SMRITI-CONTROLS.GOV
+    assessment-requirements:
+      - id: LICENSE.01
+        text: The repository MUST have a detectable license.
+        applicability: [repository]
+
+  - id: BRANCH
+    title: Branch protection
+    objective: Protect the default branch.
+    group: SMRITI-CONTROLS.GOV
+    assessment-requirements:
+      - id: BRANCH.01
+        text: Basic branch protection MUST be enabled.
+        applicability: [repository]
+
