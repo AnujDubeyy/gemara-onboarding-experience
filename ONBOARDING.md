@@ -27,7 +27,7 @@ Investigated differences between released and development schemas.
 
 ## Layer 4: Implementation
 
-Selected Smriti as a real-world assessment target.
+Selected an existing repository as the assessment target.
 
 ## Layer 5: Evaluation
 
@@ -37,14 +37,14 @@ Generated and validated an EvaluationLog.
 
 ## Layer 6: Enforcement
 
-Enabled basic branch protection on Smriti.
+Enabled basic branch protection on the reference repository.
 Verified the change using GitHub API evidence.
 Generated and validated an EnforcementLog.
 
 ## Layer 7: Audit
 
 Created an evidence-backed AuditLog.
-Recorded successful remediation and unresolved license detection.
+Recorded assessment findings and verified remediation.
 
 ## Final Results
 
@@ -58,7 +58,7 @@ Recorded successful remediation and unresolved license detection.
 
 Evidence timestamps are approximate.
 Raw API responses are excluded pending privacy review.
-Assessment scripts require locally collected evidence.
+Evidence collection and evaluation generation are automated.
 Automated cross-artifact verification was not performed.
 This exercise is not an independent security audit.
 

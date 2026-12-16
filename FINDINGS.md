@@ -1,81 +1,135 @@
-# Onboarding Findings
+# Onboarding Friction Log
 
-Date: December 16, 2026
-CUE: v0.18.0
-Gemara release: v1.6.0
-Development commit: 879a71c
+## Environment
 
-## F01: Guidance Catalog Version Argument
+- Date: December 16, 2026
+- CUE: v0.18.0
+- Published schema: v1.6.0
+- Development commit: 879a71c
 
-The tutorial command using @v1 returned an invalid
-version argument error.
+## F01: Guidance Catalog Module Version Argument
 
-Replacing @v1 with @v1.6.0 resolved the issue.
+Severity: Low
+Classification: Historical onboarding friction
 
-Status: Reproduced during onboarding.
-Current guidance appears to use the explicit release version.
-No upstream PR proposed.
+### Expected behaviour
 
-## F02: Policy Contacts Compatibility
+The documented command loads the schema and validates
+the Guidance Catalog.
 
-The published Policy example uses contact objects.
-The development schema expects role identifiers
-and stakeholder definitions.
-
-Published v1.6.0: PASS
-Development commit 879a71c: FAIL
-
-Suggestion: Provide version-specific migration guidance.
-
-## F03: Assessment Requirement Modifications
-
-The assessment-requirement-modifications field is accepted
-by v1.6.0 but rejected by development commit 879a71c.
-
-Suggestion: Document the replacement mechanism and migration path.
-
-## Classification
-
-F02 and F03 are verified schema compatibility differences,
-not confirmed documentation defects.
-
-No upstream issues or pull requests were submitted.
-
-## Reproduction Commands
-
-### F01
+### Reproduction
 
     cue vet -c -d '#GuidanceCatalog' github.com/gemaraproj/gemara@v1 your-guidance.yaml
 
-Observed: invalid version argument.
+### Actual behaviour
+
+The module version argument is rejected.
+
+### Workaround
 
     cue vet -c -d '#GuidanceCatalog' github.com/gemaraproj/gemara@v1.6.0 your-guidance.yaml
 
-Observed: successful validation.
+Observed result: exit code 0.
 
-Related issue:
+### Impact
+
+A newcomer may incorrectly assume that the YAML artifact
+or local CUE installation is invalid.
+
+### Recommendation
+
+Use explicit compatible module versions in examples.
+
+### Related discussion
+
 https://github.com/gemaraproj/website/issues/93
 
-The related issue describes a guide already using v1.6.0.
-This is therefore retained as a historical onboarding finding.
+The related issue describes documentation already using
+v1.6.0. This observation is retained as historical friction.
 
-### F02 and F03
+---
+
+## F02: Policy Contacts and Stakeholders
+
+Severity: Medium for users testing development schemas
+Classification: Version compatibility
+
+### Expected behaviour
+
+The published Policy example validates against its
+specified release schema.
+
+### Reproduction
 
     cue vet -c -d '#Policy' github.com/gemaraproj/gemara@v1.6.0 your-policy.yaml
 
-Observed exit code: 0.
+Observed result: exit code 0.
 
     POLICY="$(pwd)/your-policy.yaml"
     (cd ../gemara && cue vet -c -d '#Policy' . "$POLICY")
 
-Observed exit code at development commit 879a71c: 1.
+Observed result at development commit 879a71c: exit code 1.
 
-Representative errors:
+### Actual behaviour
+
+Representative validation errors:
 
     contacts.accountable.0: conflicting values ... and string
     contacts.responsible.0: conflicting values ... and string
     stakeholders.parties.0.id: incomplete value string
+
+The published example uses contact objects, while the
+development schema expects role identifiers and stakeholder
+definitions.
+
+### Workaround
+
+Use the published schema for release-specific examples,
+or migrate contacts to stakeholder-based role references.
+
+A working development-schema example is available in
+smriti-assessment/policy.yaml.
+
+### Recommendation
+
+Provide side-by-side migration examples and explain the
+relationship between parties, roles and assignments.
+
+---
+
+## F03: Assessment Requirement Modifications
+
+Severity: Medium for users migrating existing policies
+Classification: Version compatibility
+
+### Reproduction
+
+Use the same Policy validation commands described in F02.
+
+### Actual behaviour
+
     imports.catalogs.0."assessment-requirement-modifications": field not allowed
 
-These are version compatibility observations, not confirmed
-defects in the pinned release documentation.
+The field is accepted by v1.6.0 but rejected by the
+development schema.
+
+### Impact
+
+Existing policy examples cannot be reused unchanged
+when testing this development snapshot.
+
+### Workaround
+
+Validate existing release artifacts against their
+corresponding published schema.
+
+### Recommendation
+
+Document the intended migration mechanism with examples
+showing how equivalent policy requirements should be expressed.
+
+## Conclusion
+
+F02 and F03 demonstrate compatibility differences between
+released and development schemas, rather than confirmed
+defects in the published release documentation.
